@@ -1,0 +1,49 @@
+body {
+    font-family: Arial;
+    background: #eee;
+}
+.container {
+    width: 1000px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border: 1px solid black;
+}
+.main {
+    display: flex;
+}
+.menu {
+    width: 200px;
+    border-right: 1px solid black;
+    padding-right: 10px;
+}
+.menu a {
+    display: block;
+    margin: 5px 0;
+    text-decoration: none;
+    border: 1px solid black;
+    padding: 5px;
+    color: black;
+}
+.menu a:hover {
+    background: black;
+    color: white;
+}
+.content {
+    flex: 1;
+    padding-left: 20px;
+}
+.formBox {
+    display: none;
+}
+.bottom {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+.bottom a {
+    border: 1px solid black;
+    padding: 8px 15px;
+    text-decoration: none;
+    color: black;
+}

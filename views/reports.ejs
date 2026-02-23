@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Reports</title>
+
+    <link rel="stylesheet" href="report.css">
+    <style>
+        body {
+    font-family: Arial;
+    background: #eeeeee;
+}
+.container {
+    width: 1000px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border: 1px solid black;
+}
+.main {
+    display: flex;
+}
+.menu {
+    width: 250px;
+    border-right: 1px solid black;
+    padding-right: 10px;
+}
+.menu a {
+    display: block;
+    border: 1px solid black;
+    padding: 10px;
+    margin: 6px 0;
+    text-decoration: none;
+    color: black;
+}
+.menu a:hover {
+    background: black;
+    color: white;
+}
+.content {
+    flex: 1;
+    padding-left: 20px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th,
+td {
+    border: 1px solid black;
+    padding: 8px;
+}
+.bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+.bottom a {
+    border: 1px solid black;
+    padding: 8px 15px;
+    text-decoration: none;
+    color: black;
+
+}
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Available Reports</h2>
+
+        <div class="main">
+
+            <div class="menu">
+
+                <a href="/reports/books">
+
+                    Master List of Books
+
+                </a>
+
+                <a href="/reports/memberships">
+
+                    Master List of Memberships
+
+                </a>
+
+                <a href="#">
+
+                    Active Issues
+
+                </a>
+
+                <a href="#">
+
+                    Overdue Returns
+
+                </a>
+
+                <a href="#">
+
+                    Pending Issue Requests
+
+                </a>
+
+            </div>
+
+
+            <div class="content">
+
+                <% if(books && books.length> 0){ %>
+
+                    <h3>Books Report</h3>
+
+                    <table>
+
+                        <tr>
+
+                            <th>Name</th>
+
+                            <th>Status</th>
+
+                            <th>Quantity</th>
+
+                        </tr>
+
+                        <% books.forEach(function(b){ %>
+
+                            <tr>
+
+                                <td>
+
+                                    <%= b.name %>
+
+                                </td>
+
+                                <td>
+
+                                    <%= b.status || "-" %>
+
+                                </td>
+
+                                <td>
+
+                                    <%= b.quantity || "-" %>
+
+                                </td>
+
+                            </tr>
+
+                            <% }) %>
+
+                    </table>
+
+                    <% } %>
+
+                        <% if(memberships && memberships.length> 0){ %>
+
+                            <h3>Membership Report</h3>
+
+                            <table>
+
+                                <tr>
+
+                                    <th>Name</th>
+
+                                    <th>Type</th>
+
+                                    <th>End Date</th>
+
+                                </tr>
+
+                                <% memberships.forEach(function(m){ %>
+
+                                    <tr>
+
+                                        <td>
+
+                                            <%= m.firstName %>
+
+                                        </td>
+                                        <td>
+                                            <%= m.membershipType %>
+
+                                        </td>
+                                        <td>
+
+                                            <%= m.endDate ? m.endDate.toDateString() : "-" %>
+
+                                        </td>
+
+                                    </tr>
+
+                                    <% }) %>
+
+                            </table>
+
+                            <% } %>
+
+                                <% if((!books || books.length===0) && (!memberships || memberships.length===0)){ %>
+
+                                    <p>No Report Selected.</p>
+
+                                    <% } %>
+            </div>
+
+        </div>
+        <div class="bottom">
+            <% if(session && session.role==="admin" ){ %>
+
+                <a href="/admin-dashboard">
+
+                    Home
+
+                </a>
+                <% } else { %>
+                    <a href="/user-dashboard">
+                        Home
+                    </a>
+                    <% } %>
+                        <a href="/logout">
+                            Log Out
+                        </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+body {
+    font-family: Arial;
+    background: #eeeeee;
+}
+
+.container {
+    width: 1000px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border: 1px solid black;
+}
+
+.main {
+    display: flex;
+}
+
+.menu {
+    width: 250px;
+    border-right: 1px solid black;
+    padding-right: 10px;
+}
+
+.menu a {
+    display: block;
+    border: 1px solid black;
+    padding: 10px;
+    margin: 6px 0;
+    text-decoration: none;
+    color: black;
+}
+
+.menu a:hover {
+    background: black;
+    color: white;
+}
+
+.content {
+    flex: 1;
+    padding-left: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid black;
+    padding: 8px;
+}
+
+.bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.bottom a {
+    border: 1px solid black;
+    padding: 8px 15px;
+    text-decoration: none;
+    color: black;
+
+}
+
+
+
+.box {
+    display: none;
+}
+
+textarea {
+    width: 300px;
+    height: 80px;
+
+}

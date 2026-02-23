@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Maintenance</title>
+
+    <link rel="stylesheet" href="maintenance.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Housekeeping</h2>
+
+        <div class="main">
+            <div class="menu">
+
+                <p>Membership</p>
+
+                <a onclick="showForm('addMembership')">
+
+                    Add
+
+                </a>
+
+                <a onclick="showForm('updateMembership')">
+
+                    Update
+
+                </a>
+
+
+                <p>Books / Movies</p>
+
+                <a onclick="showForm('addBook')">
+
+                    Add
+
+                </a>
+
+                <a onclick="showForm('updateBook')">
+
+                    Update
+
+                </a>
+
+
+                <p>User Management</p>
+
+                <a onclick="showForm('userManagement')">
+
+                    Manage
+
+                </a>
+
+            </div>
+
+            <div class="content">
+                <div id="addMembership" class="formBox">
+
+                    <h3>Add Membership</h3>
+
+                    <form action="/maintenance/add-membership" method="POST">
+
+                        First Name
+
+                        <input name="firstName" required>
+
+                        Last Name
+
+                        <input name="lastName">
+
+                        Contact Name
+
+                        <input name="contact">
+
+                        Address
+
+                        <input name="address">
+
+                        Aadhar Card
+
+                        <input name="aadhar">
+
+
+                        Start Date
+
+                        <input type="date" name="startDate">
+
+
+                        End Date
+
+                        <input type="date" name="endDate">
+
+
+                        Membership
+
+                        <label>
+
+                            <input type="radio" name="membershipType" value="6months">
+
+                            6 Months
+
+                        </label>
+
+
+                        <label>
+
+                            <input type="radio" name="membershipType" value="1year">
+
+                            1 Year
+
+                        </label>
+
+
+                        <label>
+
+                            <input type="radio" name="membershipType" value="2year">
+
+                            2 Years
+
+                        </label>
+
+                        <br><br>
+
+                        <button>
+
+                            Confirm
+
+                        </button>
+
+                        <button type="reset">
+
+                            Cancel
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div id="updateMembership" class="formBox">
+
+                    <h3>Update Membership</h3>
+
+                    <form action="/maintenance/update-membership" method="POST">
+
+                        Membership ID
+
+                        <input name="id">
+
+                        Start Date
+
+                        <input type="date" name="startDate">
+
+                        End Date
+
+                        <input type="date" name="endDate">
+
+                        Membership Extension
+
+                        <select name="membershipType">
+
+                            <option value="6months">
+
+                                6 Months
+
+                            </option>
+
+                            <option value="1year">
+
+                                1 Year
+
+                            </option>
+
+                            <option value="2year">
+
+                                Two Years
+
+                            </option>
+
+                        </select>
+
+                        <br><br>
+
+                        <button>
+
+                            Confirm
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div id="addBook" class="formBox">
+
+                    <h3>Add Book / Movie</h3>
+
+                    <form action="/maintenance/add-book" method="POST">
+
+                        <label>
+
+                            <input type="radio" name="type" value="Book">
+
+                            Book
+
+                        </label>
+
+
+                        <label>
+
+                            <input type="radio" name="type" value="Movie">
+
+                            Movie
+
+                        </label>
+
+                        <br>
+
+                        Book / Movie Name
+
+                        <input name="name">
+
+
+                        Procurement Date
+
+                        <input type="date" name="procurementDate">
+
+
+                        Quantity
+
+                        <input type="number" name="quantity" value="1">
+
+                        <br><br>
+
+                        <button>
+
+                            Confirm
+
+                        </button>
+
+                        <button type="reset">
+
+                            Cancel
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div id="updateBook" class="formBox">
+
+                    <h3>Update Book / Movie</h3>
+
+                    <form action="/maintenance/update-book" method="POST">
+
+                        Serial Number
+
+                        <input name="serialNo">
+                        Status
+
+                        <select name="status">
+
+                            <option>
+
+                                Available
+
+                            </option>
+
+                            <option>
+
+                                Issued
+
+                            </option>
+
+                        </select>
+
+
+                        Date
+                        <input type="date" name="date">
+                        <br><br>
+                        <button>
+                            Confirm
+                        </button>
+                    </form>
+                </div>
+                <div id="userManagement" class="formBox">
+                    <h3>User Management</h3>
+                    <form action="/maintenance/add-user" method="POST">
+                        User Name
+                        <input name="username">
+                        Password
+                        <input type="password" name="password">
+                        Role
+                        <select name="role">
+
+                            <option>
+                                user
+                            </option>
+                            <option>
+                                admin
+                            </option>
+                        </select>
+                        <br>
+                        <label>
+                            <input type="checkbox" checked>
+                            Active
+                        </label>
+
+                        <br><br>
+                        <button>
+                            Confirm
+
+                        </button>
+                        <button type="reset">
+                            Cancel
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+        <div class="bottom">
+            <a href="/admin-dashboard">
+                Home
+            </a>
+
+            <a href="/logout">
+                Log Out
+            </a>
+        </div>
+    </div>
+    <script>
+        function showForm(id) {
+            document.querySelectorAll(".formBox")
+                .forEach(el => {
+                    el.style.display = "none";
+                });
+            document.getElementById(id).style.display = "block";
+        }
+    </script>
+</body>
+</html>

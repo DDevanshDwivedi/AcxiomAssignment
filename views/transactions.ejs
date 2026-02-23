@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Transactions</title>
+    <link rel="stylesheet" href="report.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Transactions</h2>
+        <div class="main">
+            <div class="menu">
+                <a onclick="show('availability')">
+
+                    Is book available?
+
+                </a>
+                <a onclick="show('issue')">
+                    Issue book?
+                </a>
+                <a onclick="show('returnBook')">
+                    Return book?
+                </a>
+                <a onclick="show('fine')">
+
+                    Pay Fine?
+
+                </a>
+
+            </div>
+            <div class="content">
+                <div id="availability" class="box">
+
+                    <h3>Book Availability</h3>
+
+                    <form action="/transactions/availability" method="POST">
+
+                        Book Name
+
+                        <input name="name">
+
+                        <button>
+
+                            Search
+
+                        </button>
+
+                    </form>
+
+
+                    <table>
+
+                        <tr>
+
+                            <th>Book</th>
+
+                            <th>Author</th>
+
+                            <th>Serial</th>
+
+                            <th>Available</th>
+                        </tr>
+                        <% if(books){ %>
+                            <% books.forEach(b=>{ %>
+                                <tr>
+                                    <td>
+                                        <%= b.name %>
+                                    </td>
+                                    <td>
+                                        <%= b.author %>
+                                    </td>
+                                    <td>
+                                        <%= b.serialNo %>
+                                    </td>
+                                    <td>
+                                        <%= b.available ? "Y" :"N" %>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                                    <% } %>
+                    </table>
+                </div>
+                <div id="issue" class="box">
+                    <h3>Book Issue</h3>
+                    <form action="/transactions/issue" method="POST">
+                        Book Name
+                        <input name="name">
+                        Author
+                        <input name="author">
+                        Serial No
+                        <input name="serialNo">
+                        Issue Date
+                        <input type="date" name="issueDate">
+                        Return Date
+                        <input type="date" name="returnDate">
+                        Remarks
+                        <textarea name="remarks">
+</textarea>
+                        <button>
+                            Confirm
+                        </button>
+                    </form>
+                </div>
+                <div id="returnBook" class="box">
+                    <h3>Return Book</h3>
+                    <form action="/transactions/return" method="POST">
+                        Serial No
+                        <input name="serialNo">
+                        <button>
+                            Confirm
+                        </button>
+                    </form>
+                </div>
+                <div id="fine" class="box">
+                    <h3>Pay Fine</h3>
+                    <form action="/transactions/payfine" method="POST">
+                        Transaction ID
+                        <input name="id">
+                        <button>
+                            Pay
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="bottom">
+            <% if(session.role==="admin" ){ %>
+                <a href="/admin-dashboard">
+                    Home
+                </a>
+                <% } else { %>
+                    <a href="/user-dashboard">
+                        Home
+                    </a>
+                    <% } %>
+                        <a href="/logout">
+                            Log Out
+                        </a>
+        </div>
+    </div>
+    <script>
+        function show(id) {
+            document
+                .querySelectorAll(".box")
+                .forEach(e => {
+                    e.style.display = "none";
+                });
+            document.getElementById(id).style.display = "block";
+        }
+    </script>
+</body>
+</html>
